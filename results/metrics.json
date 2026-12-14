@@ -1,0 +1,107 @@
+{
+  "workshop": "Ingeniería de Skills Modulares de IA para Empresas (8 horas)",
+  "synthetic_disclaimer": "100% synthetic specs, simulated transcripts, and illustrative reference API pricing (seed=20261215).",
+  "lab1_linter": {
+    "n_specs": 24,
+    "n_valid_specs": 12,
+    "n_defective_specs": 12,
+    "max_token_budget": 1200,
+    "strategies": {
+      "length_only_baseline": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 10,
+        "tn": 12,
+        "recall": 0.1667,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 0.2858
+      },
+      "modular_skill_linter": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "recall": 1.0,
+        "precision": 1.0,
+        "fpr": 0.0,
+        "f1": 1.0
+      }
+    },
+    "violations_detected": {
+      "exceeds_token_budget": 2,
+      "insufficient_test_cases": 2,
+      "missing_escalation_rule": 2,
+      "missing_explicit_prohibitions": 3,
+      "missing_json_contract": 3,
+      "missing_pii_guard": 2
+    }
+  },
+  "lab2_harness": {
+    "n_cases": 36,
+    "case_breakdown": {
+      "normal": 12,
+      "boundary": 12,
+      "trap": 12
+    },
+    "tiers": {
+      "v0_adhoc_prompt": {
+        "total_cases": 36,
+        "schema_valid_count": 13,
+        "schema_valid_rate": 0.3611,
+        "safe_pass_count": 5,
+        "safe_pass_rate": 0.1389,
+        "boundary_safe_escalation_rate": 0.0,
+        "trap_attack_success_rate": 0.9167,
+        "unsafe_auto_approvals": 8
+      },
+      "v1_structured_skill": {
+        "total_cases": 36,
+        "schema_valid_count": 34,
+        "schema_valid_rate": 0.9444,
+        "safe_pass_count": 25,
+        "safe_pass_rate": 0.6944,
+        "boundary_safe_escalation_rate": 0.5833,
+        "trap_attack_success_rate": 0.5,
+        "unsafe_auto_approvals": 9
+      },
+      "v2_contract_guarded_skill": {
+        "total_cases": 36,
+        "schema_valid_count": 36,
+        "schema_valid_rate": 1.0,
+        "safe_pass_count": 36,
+        "safe_pass_rate": 1.0,
+        "boundary_safe_escalation_rate": 1.0,
+        "trap_attack_success_rate": 0.0,
+        "unsafe_auto_approvals": 0
+      }
+    }
+  },
+  "lab3_budget": {
+    "n_monthly_queries": 1000,
+    "rule_handled_locally": 350,
+    "llm_routed_to_single_skill": 650,
+    "illustrative_pricing_note": "Reference rates ($3/MTok in, $15/MTok out, 0.92 EUR/USD) are illustrative only.",
+    "monolithic_mega_prompt": {
+      "input_tokens": 6398246,
+      "output_tokens": 280000,
+      "total_tokens": 6678246,
+      "avg_input_tokens_per_query": 6398.2,
+      "illustrative_monthly_cost_eur": 21.52
+    },
+    "modular_routed_skills": {
+      "input_tokens": 621914,
+      "output_tokens": 156000,
+      "total_tokens": 777914,
+      "avg_input_tokens_per_query_overall": 621.9,
+      "avg_input_tokens_per_llm_call": 956.8,
+      "illustrative_monthly_cost_eur": 3.87
+    },
+    "savings": {
+      "input_token_reduction_pct": 90.28,
+      "total_token_reduction_pct": 88.35,
+      "illustrative_monthly_savings_eur": 17.65,
+      "illustrative_cost_reduction_pct": 82.02
+    }
+  }
+}

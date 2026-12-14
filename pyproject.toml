@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-skills-teaching-lab"
+version = "1.0.0"
+description = "Laboratorio docente de 8 horas para diseñar, validar y auditar Skills modulares de IA para empresas (linter de especificaciones, batería de 3 casos y presupuesto de tokens sobre datos 100 % sintéticos)."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Alejandro Montejo de Luna"}]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+skills-lab = "skills_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
